@@ -1,0 +1,165 @@
+
+.carta {
+  background: #111; /* Define el fondo */
+  padding: 46px 0 64px; /* Quita/ajusta relleno interior */
+}
+
+.carta__intro {
+  text-align: center; /* Alineación del texto */
+  color: #d9d9d9; /* Color del texto */
+  max-width: 760px; /* Ancho máximo */
+  width: 92%; /* Ancho del elemento */
+  margin: 0 auto 18px; /* Quita/ajusta márgenes exteriores */
+}
+
+.carta-nav {
+  margin: 18px auto 28px; /* Quita/ajusta márgenes exteriores */
+  max-width: 900px; /* Ancho máximo */
+  width: 92%; /* Ancho del elemento */
+  display: flex; /* Activa el modelo de layout  */
+  justify-content: center; /* Alineación en el eje principal  */
+  flex-wrap: wrap; /* Permite salto de línea en Flex */
+  gap: 10px; /* Separación entre elementos */
+}
+.carta-nav a {
+  background: rgba(255,255,255,.06); /* Define el fondo  */
+  border: 1px solid rgba(255,255,255,.10); /* Borde del elemento */
+  padding: 10px 14px; /* Quita/ajusta relleno interior */
+  border-radius: 20px; /* Redondea esquinas */
+  font-weight: bold; /* Grosor de la letra */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  transition: background .2s ease, transform .15s ease; /* Suaviza cambios  */
+}
+.carta-nav a:hover,
+.carta-nav a:focus {
+  background: rgba(255,140,59,.18); /* Define el fondo */
+  transform: translateY(-1px); /* Transformación  */
+}
+
+.categoria  {
+    margin-top: 34px; /* Ajuste de margin-top */
+}
+.categoria__titulo {
+  margin: 0 0 12px; /* Quita/ajusta márgenes exteriores */
+  color: #fff; /* Color del texto */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  font-weight: bold; /* Grosor de la letra */
+}
+
+.platos {
+  display: grid; /* Activa el modelo de layout  */
+  grid-template-columns: repeat(3, 1fr); /* Define columnas del Grid */
+  gap: 16px; /* Separación entre elementos */
+}
+
+.plato {
+  background: rgba(255,255,255,.03); /* Define el fondo  */
+  border: 1px solid rgba(255,255,255,.10); /* Borde del elemento */
+  border-radius: 12px; /* Redondea esquinas */
+  overflow: hidden; /* Oculta lo que se sale del contenedor */
+  transition: transform .15s ease; /* Suaviza cambios  */
+}
+.plato:hover  {
+    transform: translateY(-2px); /* Transformación  */
+}
+
+.plato__img {
+  width: 100%; /* Ancho del elemento */
+  height:auto; 
+}
+
+.plato__cuerpo  {
+    padding: 12px 12px 14px; /* Quita/ajusta relleno interior */
+}
+.plato__titulo {
+  margin: 0 0 6px; /* Quita/ajusta márgenes exteriores */
+  color: #fff; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+}
+.plato__desc {
+  margin: 0 0 10px; /* Quita/ajusta márgenes exteriores */
+  color: #d2d2d2; /* Color del texto */
+  line-height: 1.45; /* Altura de línea  */
+  font-size: 0.95rem; /* Tamaño de la fuente */
+}
+.plato__meta {
+  display: flex; /* Activa el modelo de layout  */
+  justify-content: space-between; /* Alineación en el eje principal  */
+  align-items: center; /* Alineación en el eje cruzado  */
+  gap: 10px; /* Separación entre elementos */
+}
+.plato__precio {
+  background: #ff8c3b; /* Define el fondo  */
+  color: #111; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  padding: 6px 10px; /* Quita/ajusta relleno interior */
+  border-radius: 20px; /* Redondea esquinas */
+}
+.plato__estrellas  {
+    color: #ffce85; /* Color del texto */
+}
+
+
+@media (max-width: 520px){
+  .platos  {
+    grid-template-columns: 1fr; /* Define columnas del Grid */
+}
+}
+
+.subcategoria-carta {
+  margin-top: 18px;
+}
+
+.subcategoria-carta__titulo {
+  margin: 0 0 12px;
+  color: #ffce85;
+  font-size: 1.05rem;
+}
+
+.plato__valoracion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #f0f0f0;
+}
+
+.plato__media {
+  font-size: 0.92rem;
+  color: #d7d7d7;
+}
+
+.form-votar-item {
+  margin-top: 12px;
+}
+
+.form-votar-item label {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.form-votar-item__fila {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.form-votar-item select {
+  width: 90px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+}
+
+.boton-votar {
+  padding: 8px 12px;
+}
+
+.sin-items,
+.aviso-carta {
+  color: #d9d9d9;
+}

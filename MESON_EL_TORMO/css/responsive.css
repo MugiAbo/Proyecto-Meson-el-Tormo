@@ -1,0 +1,41 @@
+
+/* Móvil */
+@media (max-width: 520px){
+  .tarjetas  {
+    grid-template-columns: 1fr; /* Define columnas del Grid */
+}
+  .portada  {
+    min-height: 420px; /* Altura mínima */
+}
+  .portada h1  {
+    font-size: 1.6rem; /* Tamaño de la fuente */
+}
+  .menu__enlace  {
+    padding: 10px 12px; /* Quita/ajusta relleno interior */
+}
+}
+
+
+@media (max-width: 900px){
+  .cabecera-interior {
+    flex-direction: column;
+  }
+
+  .cabecera-acciones {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .info-cabecera {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contacto-disposicion,
+  .contacto-grid,
+  .acerca,
+  .nosotros-grid,
+  .pie-interior {
+    grid-template-columns: 1fr;
+  }
+}

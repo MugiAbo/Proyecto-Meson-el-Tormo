@@ -1,0 +1,182 @@
+.ayuda-campo {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: #cfcfcf;
+}
+
+.ayuda-campo.ok {
+  color: #8ee09b;
+}
+
+.ayuda-campo.error {
+  color: #ffb3b3;
+}
+
+.estado-ajax,
+.panel-ajax {
+  margin: 8px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  color: #f1f1f1;
+}
+
+.panel-ajax--simple {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.estado-ajax.ok,
+.panel-ajax.ok {
+  border-color: rgba(80, 180, 120, .45);
+  background: rgba(80, 180, 120, .15);
+  color: #dff5e5;
+}
+
+.estado-ajax.error,
+.panel-ajax.error {
+  border-color: rgba(210, 80, 80, .45);
+  background: rgba(210, 80, 80, .15);
+  color: #ffdede;
+}
+
+.estado-ajax.cargando,
+.panel-ajax.cargando {
+  border-color: rgba(255, 140, 59, .45);
+  background: rgba(255, 140, 59, .12);
+  color: #ffe4cf;
+}
+
+.campo input.campo-ok,
+.campo textarea.campo-ok,
+.campo select.campo-ok,
+.campo-doble input.campo-ok,
+.campo-doble textarea.campo-ok,
+.campo-doble select.campo-ok {
+  border-color: rgba(80, 180, 120, .6);
+}
+
+.campo input.campo-error,
+.campo textarea.campo-error,
+.campo select.campo-error,
+.campo-doble input.campo-error,
+.campo-doble textarea.campo-error,
+.campo-doble select.campo-error {
+  border-color: rgba(210, 80, 80, .7);
+}
+
+.aviso-cliente {
+  width: 92%;
+  max-width: 1100px;
+  margin: 14px auto 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 140, 59, .12);
+  border: 1px solid rgba(255, 140, 59, .35);
+  color: #ffe4cf;
+  animation: entradaSuave .5s ease-out 1;
+}
+
+.indicador-ventana {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1200;
+  background: rgba(0, 0, 0, .8);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+.tarjeta,
+.plato,
+.mapa-imagen,
+.mapa-img,
+.galeria img,
+.bloque {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.hover-cliente {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0,0,0,.22);
+}
+
+.descarga-carta {
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+
+@media (max-width: 700px) {
+  .indicador-ventana {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    text-align: center;
+  }
+}
+
+
+.mis-reservas {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.mis-reservas h2 {
+  margin-bottom: 14px;
+}
+
+.tabla-reservas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.tabla-reservas th,
+.tabla-reservas td {
+  padding: 12px 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  vertical-align: top;
+}
+
+.tabla-reservas th {
+  background: rgba(255,255,255,.08);
+}
+
+.boton-tabla {
+  display: inline-block;
+  margin: 4px 4px 4px 0;
+}
+
+.form-eliminar-reserva {
+  display: inline-block;
+  margin: 0;
+}
+
+.sin-reservas {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .tabla-reservas,
+  .tabla-reservas tbody,
+  .tabla-reservas tr,
+  .tabla-reservas td,
+  .tabla-reservas th {
+    display: block;
+  }
+
+  .tabla-reservas tr {
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,.14);
+  }
+
+  .tabla-reservas th {
+    display: none;
+  }
+}

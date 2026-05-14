@@ -1,0 +1,484 @@
+
+* {
+  margin: 0; /* Quita/ajusta márgenes exteriores */
+  padding: 0; /* Quita/ajusta relleno interior */
+  box-sizing: border-box; /* Incluye padding y borde en el tamaño */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif; /* Define la tipografía */
+  background: #111; /* Define el fondo */
+  color: #eee; /* Color del texto */
+
+  /* Grid global del sitio: header / contenido / footer */
+  min-height: 100vh; /* Altura mínima */
+  display: grid; /* Activa el modelo de layout */
+  grid-template-rows: auto 1fr auto; /* Define filas del Grid */
+}
+
+img  {
+    max-width: 100%; /* Ancho máximo */
+    display: block; /* Activa el modelo de layout  */
+}
+a{ color:#eee; text-decoration:none; }
+ul  {
+    list-style: none; /* Viñetas/numeración de listas */
+}
+p{ margin:0 0 12px; }
+
+/* Contenedor */
+.contenedor {
+  max-width: 1100px; /* Ancho máximo */
+  width: 92%; /* Ancho del elemento */
+  margin: 0 auto; /*ajusta márgenes exteriores */
+}
+
+/* Accesibilidad: enlace para saltar al contenido */
+.skip-link {
+  position: absolute; /* Tipo de posicionamiento */
+  left: -9999px; /* Posición desde la izquierda */
+  top: 10px; /* Posición desde arriba */
+  padding: 10px 12px; /* Quita/ajusta relleno interior */
+  background: #ff8c3b; /* Define el fondo */
+  color: #111; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  border-radius: 10px; /* Redondea esquinas */
+  z-index: 999; /* Controla qué queda encima */
+}
+.skip-link:focus  {
+    left: 10px; /* Posición desde la izquierda */
+}
+
+/* Foco visible (teclado) */
+:focus {
+  outline: 3px solid #ff8c3b; /* Contorno */
+  outline-offset: 3px; /* Separación del contorno */
+}
+
+/* -CABECERA */
+.cabecera-sitio {
+  background: #333; /* Define el fondo  */
+  border-bottom: 1px solid rgba(255,255,255,.15); /* Borde inferior */
+
+  /* Sticky: la cabecera se queda fija arriba al hacer scroll */
+  position: sticky; /* Tipo de posicionamiento */
+  top: 0; /* Posición desde arriba */
+  z-index: 1000; /* Controla qué queda encima */
+}
+
+.cabecera-interior {
+  display: flex; /* Activa el modelo de layout */
+  align-items: center; /* Alineación en el eje cruzado */
+  gap: 18px; /* Separación entre elementos */
+  padding: 10px 0; /* Quita/ajusta relleno interior */
+}
+
+/* Marca + destello (animación permanente) */
+.marca {
+  position: relative; /* Tipo de posicionamiento */
+  padding: 8px 10px; /* Quita/ajusta relleno interior */
+  border-radius: 12px; /* Redondea esquinas */
+  overflow: hidden; /* Oculta lo que se sale del contenedor */
+}
+.marca::after {
+  content: "";
+  /*Ajustedecontent*/position: absolute;
+  /*Tipodeposicionamiento*/top: -120%;
+  /*Posicióndesdearriba*/left: -120%;
+  /*Posicióndesdelaizquierda*/width: 240%;
+  /*Anchodelelemento*/height: 240%;
+  /*Alturadelelemento*/background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  /*Defineelfondo*/animation: destello 3.2s linear infinite;
+  /*Ejecutaunaanimación*/pointer-events: none;
+   /* Evita que se pueda clicar/seleccionar */:;
+  -webkit-animation:;
+}
+@keyframes destello{
+  0%  {
+    transform: translate(-35%,-35%); /* Transformación  */
+}
+  100%  {
+    transform: translate(35%,35%); /* Transformación */
+}
+}
+
+.marca__logo {
+  width: 220px; /* Ancho del elemento */
+  height: auto; /* Altura del elemento */
+  transition: transform .2s ease; /* Suaviza cambios  */
+}
+.marca:hover .marca__logo  {
+    transform: translateY(-1px); /* Transformación  */
+}
+
+/* Menú (Flex) */
+.menu {
+  flex: 1; 
+  display: flex; /* Activa el modelo de layout */
+  justify-content: center; /* Alineación en el eje principal  */
+  align-items: center; /* Alineación en el eje cruzado */
+  flex-wrap: wrap; /* Permite salto de línea en Flex */
+  gap: 10px; /* Separación entre elementos */
+}
+
+.menu__enlace {
+  display: inline-block; /* Activa el modelo de layout  */
+  padding: 8px 12px; /* Quita/ajusta relleno interior */
+  color: #fff; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  border-radius: 12px; /* Redondea esquinas */
+  transition: background .2s ease, color .2s ease, transform .15s ease; /* Suaviza cambios */
+}
+.menu__enlace:hover,
+.menu__enlace:focus {
+  background: rgba(0,0,0,.25); /* Define el fondo */
+  color: #ff8c3b; /* Color del texto */
+  transform: translateY(-1px); /* Transformación  */
+}
+.menu__enlace.activo  {
+    color: #ff8c3b; /* Color del texto */
+}
+
+/* Info cabecera */
+.info-cabecera {
+  display: flex; /* Activa el modelo de layout */
+  align-items: center; /* Alineación en el eje cruzado  */
+  justify-content: flex-end; /* Alineación en el eje principal  */
+  gap: 16px; /* Separación entre elementos */
+}
+.info-cabecera__elemento {
+  display: flex; /* Activa el modelo de layout  */
+  align-items: center; /* Alineación en el eje cruzado */
+  gap: 8px; /* Separación entre elementos */
+  color: #ff8c3b; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  font-size: 0.95rem; /* Tamaño de la fuente */
+}
+.info-cabecera__elemento img {
+  width: 18px; /* Ancho del elemento */
+  height: 18px; /* Altura del elemento */
+}
+.info-cabecera__elemento a:hover  {
+    color: #fff; /* Color del texto */
+}
+
+/* COMPONENTES */
+
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.boton--login {
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+
+.boton--secundario {
+  background: transparent;
+  color: #ff8c3b;
+  border: 1px solid #ff8c3b;
+}
+.boton--secundario:hover,
+.boton--secundario:focus {
+  background: rgba(255,140,59,.12);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,.18);
+}
+
+.boton {
+  display: inline-block; /* Activa el modelo de layout  */
+  background: #d4742a; /* Define el fondo  */
+  color: #111; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  padding: 10px 20px; /* Quita/ajusta relleno interior */
+  border-radius: 6px; /* Redondea esquinas */
+  border: 0; /* Quito el borde por defecto de los button */
+  cursor: pointer; /* Marco que se puede pulsar */
+  transition: background .2s ease, transform .15s ease, box-shadow .2s ease; /* Suaviza cambios  */
+  animation: entradaBoton .35s ease-out 1; /* Todos los botones entran igual */
+}
+.boton:hover,
+.boton:focus {
+  background: #ff8c3b; /* Define el fondo  */
+  transform: translateY(-1px); /* Transformación  */
+  box-shadow: 0 10px 20px rgba(0,0,0,.18); /* Dejo el mismo efecto en todos */
+}
+
+@keyframes entradaBoton {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.seccion  {
+    padding: 56px 0; /* Quita/ajusta relleno interior */
+}
+.seccion__titulo {
+  margin: 0; /* Quita/ajusta márgenes exteriores */
+  text-align: center; /* Alineación del texto */
+  color: #fff; /* Color del texto */
+  letter-spacing: 2px; /* Espaciado entre letras */
+  font-weight: bold; /* Grosor de la letra */
+}
+.seccion__subtitulo {
+  margin: 8px 0 28px; /* Quita/ajusta márgenes exteriores */
+  text-align: center; /* Alineación del texto */
+  color: #d9d9d9; /* Color del texto */
+}
+
+/* PORTADA  */
+.portada {
+  position: relative; /* Tipo de posicionamiento */
+  min-height: 520px; /* Altura mínima */
+  background: url("../Imagenes/Barra.jpg") no-repeat center; /* Define el fondo  */
+  background-size: cover; /* Ajusta el tamaño del fondo */
+}
+.portada__capa {
+  position: absolute; /* Tipo de posicionamiento */
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,.45); /* Define el fondo  */
+}
+.portada__contenido {
+  position: absolute; /* Tipo de posicionamiento */
+  left: 50%; /* Posición desde la izquierda */
+  top: 50%; /* Posición desde arriba */
+  transform: translate(-50%,-50%); /* Transformación  */
+  max-width: 900px; /* Ancho máximo */
+  width: 92%; /* Ancho del elemento */
+  text-align: center; /* Alineación del texto */
+  animation: entradaPortada .9s ease-out 1; /* Ejecuta una animación */
+}
+@keyframes entradaPortada{
+  0%  {
+    opacity: 0; /* Transparencia */
+    transform: translate(-50%,-48%); /* Transformación  */
+}
+  100%  {
+    opacity: 1; /* Transparencia */
+    transform: translate(-50%,-50%); /* Transformación  */
+}
+}
+.portada h1 {
+  margin: 0 0 16px; /* Quita/ajusta márgenes exteriores */
+  color: #fff; /* Color del texto */
+  font-weight: bold; /* Grosor de la letra */
+  font-size: 2.4rem; /* Tamaño de la fuente */
+  text-shadow: 0 2px 8px rgba(0,0,0,.55); /* Sombra del texto */
+}
+
+/*  INICIO: Carta */
+.seccion--carta  {
+    background: #3a3a3a; /* Define el fondo  */
+}
+.tarjetas {
+  display: grid; /* Activa el modelo de layout  */
+  grid-template-columns: repeat(3, 1fr); /* Define columnas del Grid */
+  gap: 28px; /* Separación entre elementos */
+  align-items: stretch; /* Alineación en el eje cruzado */
+}
+.tarjeta {
+  background: #fff; /* Define el fondo  */
+  color: #111; /* Color del texto */
+  border: 2px solid rgba(255,255,255,.65); /* Borde del elemento */
+  border-radius: 0; /* Redondea esquinas */
+  overflow: hidden; /* Oculta lo que se sale del contenedor */
+
+  display: flex; /* Activa el modelo de layout */
+  flex-direction: column; /* Dirección de los elementos en Flex */
+  height: 100%; /* Altura del elemento */
+
+  transition: transform .15s ease; /* Suaviza cambios  */
+}
+.tarjeta:hover  {
+    transform: translateY(-2px); /* Transformación  */
+}
+.tarjeta img {
+  width: 100%; /* Ancho del elemento */
+  height: 200px; /* Altura del elemento */
+  object-fit: cover; /* Recorta la imagen sin deformar */
+}
+.tarjeta span {
+  height: 60px; /* Altura del elemento */
+  display: flex; /* Activa el modelo de layout  */
+  align-items: center; /* Alineación en el eje cruzado  */
+  justify-content: center; /* Alineación en el eje principal  */
+  font-weight: 700; /* Grosor de la letra */
+  font-size: 1.15rem; /* Tamaño de la fuente */
+  background: #fff; /* Define el fondo  */
+  color: #222; /* Color del texto */
+  border-top: 1px solid rgba(0,0,0,.10); /* Borde superior */
+}
+.tarjeta:hover {
+  transform: translateY(-2px); /* Transformación */
+  box-shadow: 0 12px 22px rgba(0,0,0,.25); /* Sombra de la caja */
+}
+
+/*  INICIO: Nosotros  */
+.seccion--nosotros  {
+    background: #111; /* Define el fondo  */
+}
+.caja-suave {
+  background: rgba(255,255,255,.03); /* Define el fondo  */
+  border: 1px solid rgba(255,255,255,.10); /* Borde del elemento */
+  padding: 26px 20px 30px; /* Quita/ajusta relleno interior */
+  border-radius: 12px; /* Redondea esquinas */
+}
+.acerca {
+  display: grid; /* Activa el modelo de layout */
+  grid-template-columns: 1.35fr 1fr; /* Define columnas del Grid */
+  gap: 18px; /* Separación entre elementos */
+  align-items: center; /* Alineación en el eje cruzado */
+}
+.acerca__texto  {
+    line-height: 1.7; /* Altura de línea  */
+}
+.acerca__media img {
+  border-radius: 10px; /* Redondea esquinas */
+  border: 1px solid rgba(255,255,255,.12); /* Borde del elemento */
+}
+
+/* 
+   INICIO: Contacto */
+.seccion--contacto {
+  background: #0f0f0f; /* Define el fondo  */
+  border-top: 1px solid rgba(255,255,255,.08); /* Borde superior */
+}
+.contacto-disposicion {
+  display: grid; /* Activa el modelo de layout  */
+  grid-template-columns: 1fr 1fr; /* Define columnas del Grid */
+  gap: 18px; /* Separación entre elementos */
+}
+.contacto-caja {
+  background: rgba(255,255,255,.03); /* Define el fondo */
+  border: 1px solid rgba(255,255,255,.08); /* Borde del elemento */
+  padding: 18px; /* Quita/ajusta relleno interior */
+  border-radius: 12px; /* Redondea esquinas */
+}
+.contacto-caja h3 {
+  margin: 0 0 12px; /* Quita/ajusta márgenes exteriores */
+  color: #ff8c3b; /* Color del texto */
+  text-transform: uppercase; /* Transforma a mayúsculas/minúsculas */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  font-size: 1rem; /* Tamaño de la fuente */
+}
+.contacto-linea {
+  margin: 10px 0; /* Quita/ajusta márgenes exteriores */
+  display: flex; /* Activa el modelo de layout  */
+  gap: 10px; /* Separación entre elementos */
+  align-items: flex-start; /* Alineación en el eje cruzado  */
+}
+.contacto-linea img  {
+    width: 18px; /* Ancho del elemento */
+    height: 18px; /* Altura del elemento */
+    margin-top: 2px; /* Ajuste de margin-top */
+}
+.contacto-linea--reserva {
+  align-items: center;
+}
+.icono-reserva-texto {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d4742a;
+  color: #111;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex: 0 0 18px;
+}
+.contacto-linea a  {
+    color: #fff; /* Color del texto */
+}
+.contacto-linea a:hover  {
+    color: #ff8c3b; /* Color del texto */
+}
+
+.acciones-reserva {
+  display: flex; /* Coloca los botones uno al lado del otro */
+  gap: 12px; /* Deja una pequeña separación entre botones */
+  justify-content: flex-start; /* Mantiene los botones alineados al inicio */
+  flex-wrap: wrap; /* Si no caben, pasan abajo */
+  margin-top: 14px;
+}
+
+.mapa-img  {
+    border-radius: 10px; /* Redondea esquinas */
+    border: 1px solid rgba(255,255,255,.12); /* Borde del elemento */
+}
+
+/*   PÁGINAS: Título común */
+.titulo-pagina {
+  margin: 0 0 18px; /* Quita/ajusta márgenes exteriores */
+  text-align: center; /* Alineación del texto */
+  color: #fff; /* Color del texto */
+  letter-spacing: 2px; /* Espaciado entre letras */
+  font-weight: bold; /* Grosor de la letra */
+}
+
+/*  FOOTER  */
+.pie-sitio {
+  position: relative; /* Tipo de posicionamiento */
+  background: url("../Imagenes/cocina-con-brasas.jpg") no-repeat center; /* Define el fondo  */
+  background-size: cover; /* Ajusta el tamaño del fondo */
+  color: #fff; /* Color del texto */
+}
+.pie__capa {
+  position: absolute; /* Tipo de posicionamiento */
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,.72); /* Define el fondo  */
+}
+.pie-interior {
+  position: relative; /* Tipo de posicionamiento */
+  padding: 44px 0 24px; /* Quita/ajusta relleno interior */
+
+  display: grid; /* Activa el modelo de layout  */
+  grid-template-columns: repeat(3, 1fr); /* Define columnas del Grid */
+  gap: 18px; /* Separación entre elementos */
+  text-align: left; /* Alineación del texto */
+}
+.pie-col h3 {
+  margin: 0 0 14px; /* Quita/ajusta márgenes exteriores */
+  color: #ff8c3b; /* Color del texto */
+  letter-spacing: 1px; /* Espaciado entre letras */
+}
+.pie-col li  {
+    margin: 8px 0; /* Quita/ajusta márgenes exteriores */
+}
+.pie-col a  {
+    color: #f0f0f0; /* Color del texto */
+}
+.pie-col a:hover  {
+    color: #ff8c3b; /* Color del texto */
+}
+.pie-col p  {
+    margin: 8px 0; /* Quita/ajusta márgenes exteriores */
+    color: #d9d9d9; /* Color del texto */
+}
+
+.pie-icono {
+  width: 16px; /* Ancho del elemento */
+  height: 16px; /* Altura del elemento */
+  vertical-align: -3px; /* Ajuste de vertical-align */
+  margin-right: 6px; /* Ajuste de margin-right */
+}
+
+.pie-inferior {
+  position: relative; /* Tipo de posicionamiento */
+  text-align: center; /* Alineación del texto */
+  padding: 14px 10px; /* Quita/ajusta relleno interior */
+  border-top: 1px solid rgba(255,255,255,.12); /* Borde superior */
+  background: rgba(0,0,0,.6); /* Define el fondo */
+  color: #cfcfcf; /* Color del texto */
+  font-size: .9rem; /* Tamaño de la fuente */
+}

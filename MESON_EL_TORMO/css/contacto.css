@@ -1,0 +1,276 @@
+
+.contacto {
+  background: #111; /* Define el fondo  */
+  padding: 46px 0 40px; /* Quita/ajusta relleno interior */
+}
+
+.contacto-grid {
+  display: grid; /* Activa el modelo de layout  */
+  grid-template-columns: 1fr 1.2fr; /* Define columnas del Grid */
+  gap: 18px; /* Separación entre elementos */
+  align-items: start; /* Alineación en el eje cruzado  */
+}
+
+/* Tarjetas */
+.bloque {
+  background: rgba(255,255,255,.03); /* Define el fondo  */
+  border: 1px solid rgba(255,255,255,.10); /* Borde del elemento */
+  border-radius: 12px; /* Redondea esquinas */
+  padding: 18px; /* Quita/ajusta relleno interior */
+}
+
+/* Datos */
+.datos h2 {
+  margin: 0 0 10px; /* Quita/ajusta márgenes exteriores */
+  color: #ff8c3b; /* Color del texto */
+  text-transform: uppercase; /* Transforma a mayúsculas/minúsculas */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  font-size: 1rem; /* Tamaño de la fuente */
+}
+.datos p  {
+    color: #d9d9d9; /* Color del texto */
+}
+
+/* Formulario */
+.formulario-contacto {
+  display: grid; /* Activa el modelo de layout  */
+  gap: 12px; /* Separación entre elementos */
+}
+.campo label,
+.campo-doble label {
+  display: block; /* Activa el modelo de layout  */
+  margin: 0 0 6px; /* Quita/ajusta márgenes exteriores */
+  font-weight: bold; /* Grosor de la letra */
+  color: #fff; /* Color del texto */
+}
+.campo input,
+.campo textarea,
+.campo-doble input,
+.campo-doble textarea,
+.campo-doble select {
+  width: 100%; /* Ancho del elemento */
+  padding: 10px 12px; /* Quita/ajusta relleno interior */
+  border-radius: 10px; /* Redondea esquinas */
+  border: 1px solid rgba(255,255,255,.18); /* Borde del elemento */
+  background: rgba(0,0,0,.35); /* Define el fondo  */
+  color: #fff; /* Color del texto */
+}
+
+.enlace-volver {
+  display: inline-block; /* Activa el modelo de layout  */
+  margin-top: 8px; /* Ajuste de margin-top */
+  color: #d9d9d9; /* Color del texto */
+}
+.enlace-volver:hover  {
+    color: #ff8c3b; /* Color del texto */
+}
+
+/* Mapa */
+.mapa {
+  background: #0f0f0f; /* Define el fondo  */
+  border-top: 1px solid rgba(255,255,255,.08); /* Borde superior */
+  padding: 0 0 56px; /* Quita/ajusta relleno interior */
+}
+.marco-mapa {
+  width: 100%; /* Ancho del elemento */
+  height: 420px; /* Altura del elemento */
+  border: 0; /* Borde del elemento */
+  display: block; /* Activa el modelo de layout  */
+}
+
+/* Animación puntual  */
+.anim-contacto  {
+    animation: entradaSuave .7s ease-out 1; /* Ejecuta una animación */
+}
+.anim-mapa  {
+    animation: entradaSuave .7s ease-out 1; /* Ejecuta una animación */
+}
+@keyframes entradaSuave{
+  0%  {
+    opacity: 0; /* Transparencia */
+    transform: translateY(12px); /* Transformación (mover/escalar/rotar) */
+}
+  100%  {
+    opacity: 1; /* Transparencia */
+    transform: translateY(0); /* Transformación (mover/escalar/rotar) */
+}
+}
+
+@media (max-width: 520px){
+  .marco-mapa  {
+    height: 320px; /* Altura del elemento */
+}
+}
+
+
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+}
+
+.campo-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.contenedor-login {
+  max-width: 620px;
+}
+
+.bloque-login {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.login-intro {
+  text-align: center;
+  color: #d9d9d9;
+  margin-bottom: 16px;
+}
+
+.formulario-contacto .boton {
+  margin-right: 8px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 520px){
+  .campo-doble {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.reserva-bloqueada {
+  text-align: center;
+}
+
+.reserva-aviso {
+  color: #d9d9d9;
+  margin-bottom: 18px;
+}
+
+.reserva-aviso p:last-child {
+  margin-bottom: 0;
+}
+
+.acciones-reserva {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+.contenedor-reserva-formulario {
+  max-width: 760px;
+}
+
+.bloque-reserva-formulario {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.formulario-contacto textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.mensaje-formulario {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+.mensaje-formulario--ok {
+  background: rgba(80, 180, 120, .15);
+  border: 1px solid rgba(80, 180, 120, .45);
+  color: #dff5e5;
+}
+
+.mensaje-formulario--error {
+  background: rgba(210, 80, 80, .15);
+  border: 1px solid rgba(210, 80, 80, .45);
+  color: #ffdede;
+}
+
+.contacto-linea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contacto-linea img {
+  width: 18px;
+  height: 18px;
+}
+
+.titulo-mapa {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #ff8c3b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+}
+
+.mapa-imagen {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.subtitulo-admin {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #ff8c3b;
+}
+
+.admin-separacion {
+  margin-top: 20px;
+}
+
+.tabla-admin-horarios {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tabla-admin-horarios__fila {
+  display: grid;
+  grid-template-columns: 130px 90px 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.tabla-admin-horarios__fila--cabecera {
+  color: #ffce85;
+  font-weight: bold;
+}
+
+.tabla-admin-horarios input[type='time'] {
+  width: calc(50% - 6px);
+}
+
+.campo-checkbox-admin label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tabla-admin-items td,
+.tabla-admin-items th {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .tabla-admin-horarios__fila {
+    grid-template-columns: 1fr;
+  }
+}
